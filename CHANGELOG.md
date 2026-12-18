@@ -27,11 +27,13 @@ is no longer a dependency.** No API of this package changes. GeometricBrackets 0
 SimpleSplines 0.9 and Julia 1.13, which is why the Julia floor rises. It solves each implicit step
 with GeometricSolvers in place of SimpleSolvers. No code here named a SimpleSolvers object: every
 `Integrator` call in `test/` and `scripts/` passes only `û₀`, so it takes the new default solver,
-a full Newton step with a fresh LU at every iteration and a backtracking retry, which is
-the old default. The `SimpleSolvers` entry of the root and the `scripts/` `Project.toml` and its
-`0.14.1` bound go, the `run_euler` docstring names `GeometricSolvers.Newton`, and the README no longer names
-SimpleSolvers' `NewtonSolver`. The breaking
-changes of SimpleSplines 0.6 to 0.9 touch no name used here: no code dispatches on `Basis`, uses
+a full Newton step with a fresh LU at every iteration and a backtracking retry. The old default
+took the same full step and retry but reused one factorisation across iterations
+(`refactorize = 5`). The run time of the `scripts/` drivers under the new default is not
+measured. The `SimpleSolvers` entry of the root and the `scripts/` `Project.toml` and its
+`0.14.1` bound go, the `run_euler` docstring names `GeometricSolvers.Newton`, and the README no
+longer names SimpleSolvers' `NewtonSolver`. The breaking changes of SimpleSplines 0.6 to 0.9
+touch no name used here: no code dispatches on `Basis`, uses
 `b'`, `grid`, `BSplineDerivative`, or `axes`, `size` or `length` of a basis, or builds a
 `CirculantMass` or a `SpectralOperator`; `nbasis` is still imported from GeometricBrackets and is
 now GeometricBase's generic.
@@ -43,10 +45,11 @@ GeometricBrackets 0.4.2, SimpleSolvers 0.14.5) ran 20 Crank-Nicolson steps of B1
 `EulerSquare(10, 2)` at `Δt = 0.5`. The final states differ by at most `3.1e-15` relative to their
 largest coefficient, the initial projections by `2.2e-15`, and the entropies by one ulp or less.
 The relative energy drift is `5.8e-15` (was `6.4e-15`) for B1 and `5.7e-16` (was `2.3e-16`) for
-B2. The source is SimpleSplines' assembly: on `EulerSquare(12, 3)` the mass matrix entries move
+B2. One source is SimpleSplines' assembly: on `EulerSquare(12, 3)` the mass matrix entries move
 by at most 5 ulp and the load vector of one projection by at most 6 ulp, and the mass matrix's
-condition number, 431, carries that to `6.7e-15` relative in the projected coefficients. No
-quoted number in this file is re-measured.
+condition number, 431, carries that to `6.7e-15` relative in the projected coefficients. The
+other is the solver's change from a reused to a fresh factorisation. No quoted number in this file
+is re-measured.
 
 ### Changed — the SimpleSplines bound admits 0.5
 
