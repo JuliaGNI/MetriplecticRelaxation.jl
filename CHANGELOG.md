@@ -19,6 +19,38 @@ here than in a library:
 
 ## [Unreleased]
 
+### Changed — SimpleSplines 0.9 and GeometricBrackets 0.5, on Julia 1.13
+
+**`[compat]` goes to `SimpleSplines = "0.9"` from `"0.3.5, 0.4, 0.5"`, to
+`GeometricBrackets = "0.5"` from `"0.4"`, and to `julia = "1.13"` from `"1.12"`; SimpleSolvers
+is no longer a dependency.** No API of this package changes. GeometricBrackets 0.5 requires
+SimpleSplines 0.9 and Julia 1.13, which is why the Julia floor rises. It solves each implicit step
+with GeometricSolvers in place of SimpleSolvers. No code here named a SimpleSolvers object: every
+`Integrator` call in `test/` and `scripts/` passes only `û₀`, so it takes the new default solver,
+a full Newton step with a fresh LU at every iteration and a backtracking retry. The old default
+took the same full step and retry but reused one factorisation across iterations
+(`refactorize = 5`). The run time of the `scripts/` drivers under the new default is not
+measured. The `SimpleSolvers` entry of the root and the `scripts/` `Project.toml` and its
+`0.14.1` bound go, the `run_euler` docstring names `GeometricSolvers.Newton`, and the README no
+longer names SimpleSolvers' `NewtonSolver`. The breaking changes of SimpleSplines 0.6 to 0.9
+touch no name used here: no code dispatches on `Basis`, uses
+`b'`, `grid`, `BSplineDerivative`, or `axes`, `size` or `length` of a basis, or builds a
+`CirculantMass` or a `SpectralOperator`; `nbasis` is still imported from GeometricBrackets and is
+now GeometricBase's generic.
+
+**Results change at round-off only.** The suite passes, 480 tests, on Julia 1.13.5 against
+SimpleSplines 0.9.0, GeometricBrackets 0.5.0, GeometricBase 0.15.7 and GeometricSolvers 0.1.10;
+the `scripts/` environment resolves and loads. A probe against `origin/main` (SimpleSplines 0.5.0,
+GeometricBrackets 0.4.2, SimpleSolvers 0.14.5) ran 20 Crank-Nicolson steps of B1 and B2 on
+`EulerSquare(10, 2)` at `Δt = 0.5`. The final states differ by at most `3.1e-15` relative to their
+largest coefficient, the initial projections by `2.2e-15`, and the entropies by one ulp or less.
+The relative energy drift is `5.8e-15` (was `6.4e-15`) for B1 and `5.7e-16` (was `2.3e-16`) for
+B2. One source is SimpleSplines' assembly: on `EulerSquare(12, 3)` the mass matrix entries move
+by at most 5 ulp and the load vector of one projection by at most 6 ulp, and the mass matrix's
+condition number, 431, carries that to `6.7e-15` relative in the projected coefficients. The
+other is the solver's change from a reused to a fresh factorisation. No quoted number in this file
+is re-measured.
+
 ### Changed — the SimpleSplines bound admits 0.5
 
 **A compat-only change: `[compat] SimpleSplines` goes from `"0.3.5, 0.4"` to

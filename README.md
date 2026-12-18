@@ -103,7 +103,7 @@ against a closed form rather than against another numerical procedure.
 collision-like div–grad bracket. One file rather than §4's problem-plus-two-solvers: this bracket
 has no spectral counterpart in this tree, so the cross-discretisation control §4 has is simply not
 available. `ImplicitMidpoint` **is** Crank–Nicolson for this field, so each step is a Newton solve
-through GeometricBrackets' existing `NewtonSolver`; no solver code is written here.
+through GeometricBrackets' default Newton solver; no solver code is written here.
 
 `scripts/verify_euler.jl` settles the problem, the space, the bracket and both references in
 **101 checks** before any run is believed — including that §5 states `w²` and not `w`, with the
