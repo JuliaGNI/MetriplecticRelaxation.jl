@@ -201,7 +201,7 @@ Integrate a Section 5.4 run on an [`EulerSquare`](@ref) with `ImplicitMidpoint` 
 this field **is** Crank-Nicolson, the manuscript's own method — returning
 `(square, diagnostics, flow, trace)`.
 
-The nonlinear solve is [`Integrator`](@ref)'s existing `SimpleSolvers.NewtonSolver` with the
+The nonlinear solve is [`Integrator`](@ref)'s default `GeometricSolvers.Newton` with the
 flow's analytic Jacobian and a **dense** LU. No solver code is written here and none should be:
 ``\phi = \delta H/\delta u`` comes from an elliptic solve, so the Jacobian carries a
 structurally dense block, and a sparse solver handed that Jacobian would be handed one with the
