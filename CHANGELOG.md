@@ -19,6 +19,15 @@ here than in a library:
 
 ## [Unreleased]
 
+### Changed — standardise `test/quality/explicit_imports.jl`
+
+`test/quality/explicit_imports.jl` now calls
+`test_explicit_imports(MetriplecticRelaxation; no_implicit_imports = false)` instead of standalone
+`ExplicitImports.check_no_stale_explicit_imports`, covering stale explicit imports, owner-based
+explicit imports and qualified accesses, public explicit imports and qualified accesses, and
+self-qualified accesses (6 checks, all passing against ExplicitImports 1.15.0 and
+GeometricBrackets 0.5.0, which exports `field`).
+
 ### Changed — SimpleSplines 0.9 and GeometricBrackets 0.5, on Julia 1.13
 
 **`[compat]` goes to `SimpleSplines = "0.9"` from `"0.3.5, 0.4, 0.5"`, to

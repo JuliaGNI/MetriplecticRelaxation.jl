@@ -10,10 +10,9 @@ SimpleSplines = "ac480f6c-9a94-4d53-a283-9db69f109154"
 SparseArrays = "2f01184e-e22b-5df5-ae63-d93ebab69eaf"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
-# `ExplicitImports` carries a tight bound, and not because of what `quality/explicit_imports.jl`
-# calls: `check_no_stale_explicit_imports` long predates 1.15. It is pinned because the guard's
-# verdict IS that package's analysis, so a resolver free to swap the analysis engine can change
-# the verdict without anything here changing. 1.15 is the version the guard was verified against.
+# `ExplicitImports` carries a tight bound because the guard's verdict IS that package's analysis,
+# so a resolver free to swap the analysis engine can change the verdict without anything here
+# changing. 1.15 is the version `quality/explicit_imports.jl` is verified against.
 [compat]
 Aqua = "0.8.14"
 ExplicitImports = "1.15"
