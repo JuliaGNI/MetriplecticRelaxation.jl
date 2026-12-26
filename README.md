@@ -269,12 +269,8 @@ tree or a talk's figure directory without being edited.
 The test suite runs coarse, fast versions of the same claims:
 
 ```sh
-julia --project=. --check-bounds=auto test/runtests.jl
+julia --project=. -e 'using Pkg; Pkg.test()'
 ```
-
-`Pkg.test()` also works, but it defaults to `--check-bounds=yes`, which inflates the timings
-roughly fourfold and invalidates any precompile image shared with a run driver. Prefer the form
-above when the numbers or the wall-clock matter.
 
 ## Dependencies
 
