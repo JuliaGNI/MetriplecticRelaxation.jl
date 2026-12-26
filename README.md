@@ -269,7 +269,7 @@ tree or a talk's figure directory without being edited.
 The test suite runs coarse, fast versions of the same claims:
 
 ```sh
-julia --project=. --check-bounds=auto test/runtests.jl
+julia --project=test --check-bounds=auto test/runtests.jl
 ```
 
 `Pkg.test()` also works, but it defaults to `--check-bounds=yes`, which inflates the timings

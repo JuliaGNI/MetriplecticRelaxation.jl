@@ -81,5 +81,10 @@ Random.seed!(0x5c1e9a3b)
         @test entropy_plateau(early)[2] <= 2
         # A trace that never falls has no break to find.
         @test entropy_plateau(trace_of(ones(5)))[2] == 0
+        # A negative threshold breaks at the first sample, where no prior sample exists.
+        t_first, i_first, held_first = entropy_plateau(early; fraction = -0.1)
+        @test t_first == early.t[1]
+        @test i_first == 1
+        @test held_first == 0.0
     end
 end

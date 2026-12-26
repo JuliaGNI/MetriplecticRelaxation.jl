@@ -46,6 +46,21 @@ Random.seed!(0x5c1e9a3b)
             # R/S/T factorisation.
             c = Vector(sq.M * ω̂)
             @test metric_apply(f.metric, ω̂, c)≈metric_matrix(f.metric, ω̂) * c rtol=1e-10
+            # Mobility value and derivative match `eq:M-condition`: negating `M` cancels in
+            # `κ(x, x') = M(x) M(x')` and survives the bracket checks above.
+            M = f.metric.mobility
+            dM = f.metric.mobility_derivative
+            x_probe = (0.3, 0.7)
+            δ = 1e-5
+            for u in (0.7, 2.3)
+                M_expected = spec.entropy === :gibbs ? u : 1.0
+                dM_expected = spec.entropy === :gibbs ? 1.0 : 0.0
+                @test M(x_probe, u) > 0
+                @test isapprox(M(x_probe, u), M_expected; rtol = 8 * eps(Float64))
+                @test isapprox(dM(x_probe, u), dM_expected; atol = 8 * eps(Float64))
+                fd = (M(x_probe, u + δ) - M(x_probe, u - δ)) / (2δ)
+                @test isapprox(dM(x_probe, u), fd; atol = 1e-9, rtol = 1e-9)
+            end
         end
     end
 
